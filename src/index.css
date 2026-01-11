@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Netflix Noir Design System for Arya Madhani Portfolio */
+#root {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@layer base {
+  :root {
+    /* Deep Obsidian Background */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 95%;
+    
+
+    /* Card surfaces */
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+
+    /* Popover */
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Signal Red - Netflix Primary */
+    --primary: 357 91% 47%;
+    --primary-foreground: 0 0% 100%;
+    
+
+    /* Secondary - Muted gray */
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    /* Muted elements */
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    /* Accent - Subtle red glow */
+    --accent: 357 91% 47%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 357 91% 47%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --obsidian: 0 0% 2%;
+    --obsidian-light: 0 0% 6%;
+    --signal-red: 357 91% 47%;
+    --signal-red-glow: 357 91% 47%;
+    --netflix-gray: 0 0% 45%;
+    --success: 142 76% 36%;
+  }
+
+  .dark {
+    --background: 0 0% 2%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 357 91% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 357 91% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 357 91% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    
+    @apply bg-background text-foreground font-outfit antialiased;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 90% 10%, hsl(357 91% 47% / 0.15), transparent),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .font-bebas {
+    font-family: 'Bebas Neue', cursive;
+  }
+
+  .font-outfit {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .text-gradient-red {
+    @apply bg-gradient-to-r from-primary to-red-400 bg-clip-text text-transparent;
+  }
+
+  .glow-red {
+    box-shadow: 0 0 40px hsl(357 91% 47% / 0.4);
+  }
+
+  .glow-red-sm {
+    box-shadow: 0 0 20px hsl(357 91% 47% / 0.3);
+  }
+
+  .card-netflix {
+    @apply relative overflow-hidden rounded bg-card transition-all duration-300;
+  }
+
+  .card-netflix:hover {
+    @apply scale-105 z-10;
+    box-shadow: 0 8px 40px hsl(0 0% 0% / 0.8);
+  }
+
+  .badge-match {
+    @apply inline-flex items-center gap-1 rounded bg-success/20 px-2 py-0.5 text-xs font-semibold text-green-400;
+  }
+
+  .badge-accuracy {
+    @apply inline-flex items-center gap-1 rounded bg-primary/20 px-2 py-0.5 text-xs font-semibold text-primary;
+  }
+
+  .section-title {
+    @apply font-bebas text-lg sm:text-xl tracking-wider text-foreground/90 uppercase mb-4;
+  }
+
+  .timeline-dot {
+    @apply absolute left-0 top-2 h-3 w-3 rounded-full bg-primary glow-red-sm;
+  }
+
+  .timeline-line {
+    @apply absolute left-[5px] top-5 h-full w-0.5 bg-gradient-to-b from-primary to-transparent;
+  }
+
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+html,
+body {
+  overflow-x: hidden;
+}
+/* ===== NETFLIX-STYLE HIDE SCROLLBAR (VERTICAL) ===== */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* IE / Edge Legacy */
+body {
+  -ms-overflow-style: none;
+}
